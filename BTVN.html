@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<!-- CTV phải thêm 3 tương tác: click đổi trạng thái, input cập nhật nội dung và scroll đổi class cho header. -->
+<style>
+    header {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #ffffff;
+        color: #000000;
+        padding: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+</style>
+<body>
+    <header class="header">
+        <span>Home</span>
+        <span>About</span>
+        <span>Contact</span>
+        <span>Hello <span class="user">Nightily Furrying</span></span>
+    </header>
+    <div>
+        <button>
+            Đổi màu chữ header
+        </button>
+        <label for="name">Tên người dùng</label>
+        <input type="text" placeholder="Tên người dùng..." name="name" value="Nightily Furrying">
+    </div>
+  <script>
+    const header = document.querySelector(".header");
+    const user = document.querySelector(".user");
+    const name = document.querySelector("button");
+    const text = document.querySelector("input");
+
+    name.addEventListener("click", () => { header.style.color = "red"; })
+    
+    text.addEventListener("input", () => { user.textContent = text.value; })
+    
+    window.addEventListener("scroll", () => { header.classList.replace("header", "them"); })
+  </script>
+</body>
+</html>
